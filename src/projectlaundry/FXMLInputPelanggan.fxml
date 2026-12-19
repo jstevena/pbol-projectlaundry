@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.text.*?>
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane id="AnchorPane" prefHeight="290.0" prefWidth="330.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/8" fx:controller="projectlaundry.FXMLInputPelangganController">
+   <children>
+      <Label layoutX="20.0" layoutY="20.0" styleClass="judul-sedang" text="Form Input / Update Pelanggan" />
+      <Label layoutX="20.0" layoutY="64.0" text="ID Pelanggan" />
+      <Label layoutX="20.0" layoutY="100.0" text="Nama" />
+      <Label layoutX="20.0" layoutY="136.0" text="Alamat" />
+      <Label layoutX="20.0" layoutY="172.0" text="No. Telp" />
+      <TextField fx:id="txtid" layoutX="110.0" layoutY="60.0" prefHeight="30.0" prefWidth="134.0" />
+      <TextField fx:id="txtnama" layoutX="110.0" layoutY="96.0" prefHeight="30.0" prefWidth="200.0" />
+      <TextField fx:id="txtalamat" layoutX="110.0" layoutY="132.0" prefHeight="30.0" prefWidth="200.0" />
+      <TextField fx:id="txttelp" layoutX="110.0" layoutY="168.0" prefHeight="30.0" prefWidth="134.0" />
+      <Button fx:id="btnsave" styleClass="btn-primary" layoutX="100.0" layoutY="220.0" mnemonicParsing="false" onAction="#btnsaveclick" prefHeight="40.0" prefWidth="100.0" text="Save" />
+      <Button fx:id="btncancel" layoutX="210.0" layoutY="220.0" mnemonicParsing="false" onAction="#btncancelclick" prefHeight="40.0" prefWidth="100.0" text="Cancel" />
+   </children>
+</AnchorPane>

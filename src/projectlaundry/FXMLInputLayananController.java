@@ -14,6 +14,8 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
@@ -44,13 +46,49 @@ public class FXMLInputLayananController implements Initializable {
     private TextField txtestimasi;
     @FXML
     private TextField txtgambar;
+    @FXML
+    private ImageView imgthumb;
+    @FXML
+    private Button chipkg;
+    @FXML
+    private Button chippcs;
+    @FXML
+    private Button chippasang;
 
     /**
      * Initializes the controller class.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+        // chip satuan ikut menyala sesuai isi kolom satuan
+        txtsatuan.textProperty().addListener((obs, lama, baru) -> sorotChip(baru));
+        // gambar mini ikut berubah sesuai isi kolom gambar
+        txtgambar.textProperty().addListener((obs, lama, baru) -> {
+            String b = baru == null ? "" : baru.trim();
+            File f = new File(b);
+            imgthumb.setImage(!b.isEmpty() && f.isFile() ? new Image(f.toURI().toString(), 84, 84, false, true) : null);
+        });
+    }
+
+    private void sorotChip(String satuan) {
+        Button[] chips = {chipkg, chippcs, chippasang};
+        for (Button c : chips) {
+            c.getStyleClass().remove("chip-aktif");
+            if (c.getText().equalsIgnoreCase(satuan == null ? "" : satuan.trim())) {
+                c.getStyleClass().add("chip-aktif");
+            }
+        }
+    }
+
+    @FXML
+    private void pilihsatuanklik(ActionEvent event) {
+        txtsatuan.setText(((Button) event.getSource()).getText());
+    }
+
+    // tombol Cancel pada dialog: tutup jendela
+    @FXML
+    private void btntutupclick(ActionEvent event) {
+        ((Stage) btncancel.getScene().getWindow()).close();
     }    
 
     // Dipanggil dari FXMLLayananController saat tombol Ubah diklik,
@@ -61,7 +99,7 @@ public class FXMLInputLayananController implements Initializable {
             txtkodelayanan.setText(d.getKodelayanan());
             txtnamalayanan.setText(d.getNamalayanan());
             txtsatuan.setText(d.getSatuan());
-            txttarif.setText(String.valueOf(d.getTarif()));
+            txttarif.setText(d.getTarif() == Math.rint(d.getTarif()) ? String.valueOf((long) d.getTarif()) : String.valueOf(d.getTarif()));
             txtestimasi.setText(String.valueOf(d.getEstimasi()));
             txtgambar.setText(d.getGambar());
             txtkodelayanan.setEditable(false);
@@ -82,6 +120,8 @@ public class FXMLInputLayananController implements Initializable {
         if (selectedFile != null) {
             // simpan sebagai images\namafile, jadi filenya harus ada di folder images project
             txtgambar.setText("images\\" + selectedFile.getName());
+            // pratinjau diambil dari file yang dipilih langsung
+            imgthumb.setImage(new Image(selectedFile.toURI().toString(), 84, 84, false, true));
         }
     }
 
@@ -93,38 +133,38 @@ public class FXMLInputLayananController implements Initializable {
         n.setSatuan(txtsatuan.getText().trim());
         n.setGambar(txtgambar.getText().trim());
         if(n.getKodelayanan().isEmpty() || n.getNamalayanan().isEmpty()){
-            new Alert(Alert.AlertType.WARNING,"Kode dan nama layanan wajib diisi",ButtonType.OK).showAndWait();
+            Tema.alert(Alert.AlertType.WARNING,"Kode dan nama layanan wajib diisi",ButtonType.OK).showAndWait();
             return;
         }
         try {
             n.setTarif(Double.parseDouble(txttarif.getText()));
             n.setEstimasi(Integer.parseInt(txtestimasi.getText()));
         } catch (NumberFormatException e) {
-            new Alert(Alert.AlertType.WARNING,"Tarif dan estimasi harus berupa angka",ButtonType.OK).showAndWait();
+            Tema.alert(Alert.AlertType.WARNING,"Tarif dan estimasi harus berupa angka",ButtonType.OK).showAndWait();
             return;
         }
 
         FXMLDocumentController.dtlayanan.setLayananModel(n);
         if(editdata){
             if(FXMLDocumentController.dtlayanan.update()){
-               Alert a=new Alert(Alert.AlertType.INFORMATION,"Data berhasil diubah",ButtonType.OK);
+               Alert a=Tema.alert(Alert.AlertType.INFORMATION,"Data berhasil diubah",ButtonType.OK);
                a.showAndWait();   
-               btncancelclick(event);                
+               btntutupclick(event);                
             } else {               
-                Alert a=new Alert(Alert.AlertType.ERROR,"Data gagal diubah",ButtonType.OK);
+                Alert a=Tema.alert(Alert.AlertType.ERROR,"Data gagal diubah",ButtonType.OK);
                 a.showAndWait(); 
             }
 
         }else if(FXMLDocumentController.dtlayanan.validasi(n.getKodelayanan())<=0){
             if(FXMLDocumentController.dtlayanan.insert()){
-               Alert a=new Alert(Alert.AlertType.INFORMATION,"Data berhasil disimpan",ButtonType.OK);
+               Alert a=Tema.alert(Alert.AlertType.INFORMATION,"Data berhasil disimpan",ButtonType.OK);
                a.showAndWait();            
                btncancelclick(event);
             } else {
-               Alert a=new Alert(Alert.AlertType.ERROR,"Data gagal disimpan",ButtonType.OK);
+               Alert a=Tema.alert(Alert.AlertType.ERROR,"Data gagal disimpan",ButtonType.OK);
                a.showAndWait();            
             }
-        }else{Alert a=new Alert(Alert.AlertType.ERROR,"Data sudah ada",ButtonType.OK);
+        }else{Alert a=Tema.alert(Alert.AlertType.ERROR,"Data sudah ada",ButtonType.OK);
             a.showAndWait();
             txtkodelayanan.requestFocus();
         }

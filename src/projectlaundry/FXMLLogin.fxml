@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.text.*?>
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane id="AnchorPane" prefHeight="208.0" prefWidth="256.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/8" fx:controller="projectlaundry.FXMLLoginController">
+   <children>
+      <Label layoutX="22.0" layoutY="23.0" styleClass="judul-kecil" text="Login - Laundry">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <Label layoutX="22.0" layoutY="78.0" text="Username" />
+      <Separator layoutX="27.0" layoutY="56.0" prefWidth="200.0" />
+      <Label layoutX="22.0" layoutY="114.0" text="Password" />
+      <TextField fx:id="txtusername" layoutX="97.0" layoutY="74.0" prefHeight="25.0" prefWidth="131.0" />
+      <PasswordField fx:id="pfpassword" layoutX="97.0" layoutY="110.0" onAction="#Okklik" prefHeight="25.0" prefWidth="131.0" />
+      <Button fx:id="btnOK" styleClass="btn-primary" defaultButton="true" layoutX="23.0" layoutY="157.0" mnemonicParsing="false" onAction="#Okklik" prefHeight="30.0" prefWidth="110.0" text="OK" />
+      <Button fx:id="btnCancel" layoutX="141.0" layoutY="157.0" mnemonicParsing="false" onAction="#Cancelklik" prefHeight="30.0" prefWidth="92.0" text="Cancel" />
+   </children>
+</AnchorPane>

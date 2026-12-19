@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.text.*?>
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane id="AnchorPane" prefHeight="310.0" prefWidth="650.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="projectlaundry.FXMLPelangganController">
+   <children>
+      <Label layoutX="22.0" layoutY="22.0" styleClass="judul-kecil" text="Data Pelanggan" />
+      <TextField fx:id="txtsearch" layoutX="330.0" layoutY="18.0" onKeyReleased="#cariData" prefHeight="32.0" prefWidth="210.0" promptText="search by id/nama" />
+      <Button fx:id="btnsearch" styleClass="btn-primary" layoutX="548.0" layoutY="18.0" mnemonicParsing="false" onAction="#btnsearchclick" prefHeight="32.0" prefWidth="80.0" text="Cari" />
+      <TableView fx:id="tbvpelanggan" layoutX="22.0" layoutY="60.0" prefHeight="172.0" prefWidth="606.0">
+         <columns>
+            <TableColumn prefWidth="75.0" text="C1" />
+            <TableColumn prefWidth="75.0" text="C2" />
+         </columns>
+      </TableView>
+      <Button fx:id="btnfirst" styleClass="btn-nav" layoutX="22.0" layoutY="248.0" mnemonicParsing="false" onAction="#btnfirstclick" prefHeight="40.0" prefWidth="45.0" text="|&lt;" />
+      <Button fx:id="btnprev" styleClass="btn-nav" layoutX="72.0" layoutY="248.0" mnemonicParsing="false" onAction="#btnprevclick" prefHeight="40.0" prefWidth="45.0" text="&lt;" />
+      <Button fx:id="btnnext" styleClass="btn-nav" layoutX="122.0" layoutY="248.0" mnemonicParsing="false" onAction="#btnnextclick" prefHeight="40.0" prefWidth="45.0" text="&gt;" />
+      <Button fx:id="btnlast" styleClass="btn-nav" layoutX="172.0" layoutY="248.0" mnemonicParsing="false" onAction="#btnlastclick" prefHeight="40.0" prefWidth="45.0" text="&gt;|" />
+      <Button fx:id="btninsert" styleClass="btn-primary" layoutX="322.0" layoutY="248.0" mnemonicParsing="false" onAction="#btninsertclick" prefHeight="40.0" prefWidth="108.0" text="Tambah" />
+      <Button fx:id="btnupdate" styleClass="btn-outline" layoutX="438.0" layoutY="248.0" mnemonicParsing="false" onAction="#btnupdateclick" prefHeight="40.0" prefWidth="90.0" text="Ubah" />
+      <Button fx:id="btndelete" styleClass="btn-danger" layoutX="536.0" layoutY="248.0" mnemonicParsing="false" onAction="#btndeleteclick" prefHeight="40.0" prefWidth="92.0" text="Hapus" />
+   </children>
+</AnchorPane>

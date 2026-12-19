@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.text.*?>
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane id="AnchorPane" prefHeight="650.0" prefWidth="760.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/8" fx:controller="projectlaundry.FXMLInputOrderController">
+   <children>
+      <Label layoutX="24.0" layoutY="18.0" styleClass="judul-dialog" text="Form Input Order Laundry" />
+      <Label layoutX="24.0" layoutY="68.0" styleClass="field-label" text="No Order" />
+      <TextField fx:id="txtnoorder" editable="false" layoutX="100.0" layoutY="62.0" prefHeight="34.0" prefWidth="110.0" />
+      <Label layoutX="240.0" layoutY="68.0" styleClass="field-label" text="Waktu Masuk" />
+      <TextField fx:id="txtwaktu" editable="false" layoutX="334.0" layoutY="62.0" prefHeight="34.0" prefWidth="170.0" />
+
+      <Label layoutX="24.0" layoutY="110.0" styleClass="field-label" text="Pilih Pelanggan" />
+      <TableView fx:id="tbvpelanggan" layoutX="24.0" layoutY="132.0" prefHeight="130.0" prefWidth="300.0">
+         <columns>
+            <TableColumn prefWidth="75.0" text="C1" />
+            <TableColumn prefWidth="75.0" text="C2" />
+         </columns>
+      </TableView>
+      <Label layoutX="344.0" layoutY="110.0" styleClass="field-label" text="Pilih Layanan" />
+      <TableView fx:id="tbvlayanan" layoutX="344.0" layoutY="132.0" prefHeight="130.0" prefWidth="392.0">
+         <columns>
+            <TableColumn prefWidth="75.0" text="C1" />
+            <TableColumn prefWidth="75.0" text="C2" />
+         </columns>
+      </TableView>
+
+      <Label layoutX="24.0" layoutY="282.0" styleClass="field-label" text="Id Pelanggan" />
+      <TextField fx:id="txtidpelanggan" editable="false" layoutX="112.0" layoutY="276.0" prefHeight="34.0" prefWidth="70.0" />
+      <Button fx:id="btnpelangganbaru" layoutX="188.0" layoutY="276.0" mnemonicParsing="false" onAction="#pelangganbaruklik" prefHeight="34.0" prefWidth="136.0" text="Pelanggan Baru" />
+      <Label layoutX="344.0" layoutY="282.0" styleClass="field-label" text="Kode" />
+      <TextField fx:id="txtkodelayanan" editable="false" layoutX="384.0" layoutY="276.0" prefHeight="34.0" prefWidth="80.0" />
+      <Label layoutX="480.0" layoutY="282.0" styleClass="field-label" text="Jumlah" />
+      <TextField fx:id="txtqty" layoutX="532.0" layoutY="276.0" prefHeight="34.0" prefWidth="76.0" />
+      <Label fx:id="lbsatuan" layoutX="618.0" layoutY="282.0" prefWidth="110.0" text="" />
+      <Button fx:id="btntambah" layoutX="344.0" layoutY="320.0" mnemonicParsing="false" onAction="#tambahklik" prefHeight="34.0" prefWidth="120.0" styleClass="btn-outline" text="+ Tambah" />
+      <Button fx:id="btnhapus" layoutX="472.0" layoutY="320.0" mnemonicParsing="false" onAction="#hapusklik" prefHeight="34.0" prefWidth="120.0" styleClass="btn-danger" text="- Hapus" />
+
+      <TableView fx:id="tbvdetil" layoutX="24.0" layoutY="366.0" prefHeight="170.0" prefWidth="712.0">
+         <columns>
+            <TableColumn prefWidth="75.0" text="C1" />
+            <TableColumn prefWidth="75.0" text="C2" />
+         </columns>
+      </TableView>
+
+      <Label layoutX="24.0" layoutY="560.0" styleClass="field-label" text="Estimasi Selesai" />
+      <TextField fx:id="txtselesai" editable="false" layoutX="132.0" layoutY="554.0" prefHeight="34.0" prefWidth="180.0" />
+      <Label layoutX="470.0" layoutY="560.0" styleClass="field-label" text="Total" />
+      <TextField fx:id="txttotal" editable="false" layoutX="516.0" layoutY="554.0" prefHeight="34.0" prefWidth="220.0">
+         <font>
+            <Font name="System Bold" size="13.0" />
+         </font>
+      </TextField>
+      <Button fx:id="btnsimpan" layoutX="24.0" layoutY="600.0" mnemonicParsing="false" onAction="#simpanklik" prefHeight="40.0" prefWidth="170.0" styleClass="btn-primary" text="Simpan Order" />
+      <Button fx:id="btnbatal" layoutX="204.0" layoutY="600.0" mnemonicParsing="false" onAction="#batalklik" prefHeight="40.0" prefWidth="180.0" text="Kosongkan Form" />
+   </children>
+</AnchorPane>

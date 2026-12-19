@@ -18,11 +18,13 @@ public class ProjectLaundry extends Application {
     
     @Override
     public void start(Stage stage) throws Exception {
-        Parent root = FXMLLoader.load(getClass().getResource("FXMLDocument.fxml"));
+        Parent root = FXMLLoader.load(getClass().getResource("FXMLLogin.fxml"));
         
+        Tema.terapkan(root);
         Scene scene = new Scene(root);
         
-        stage.setTitle("Katalog Layanan Laundry");
+        stage.setTitle("Login - Laundry");
+        stage.setResizable(false);
         stage.setScene(scene);
         stage.show();
     }

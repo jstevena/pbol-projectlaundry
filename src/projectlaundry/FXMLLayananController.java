@@ -1,35 +1,28 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
 package projectlaundry;
 
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
+import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Label;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
-import javafx.stage.Modality;
-import javafx.stage.Stage;
+import javafx.scene.shape.Circle;
 
 /**
  * FXML Controller class
@@ -60,6 +53,25 @@ public class FXMLLayananController implements Initializable {
     private ImageView imglayanan;
     @FXML
     private TextField txtsearch;
+    // kartu detail di sisi kanan
+    @FXML
+    private Label lbnama;
+    @FXML
+    private Label lbkode;
+    @FXML
+    private Label lbharga;
+    @FXML
+    private Label lbunit;
+    @FXML
+    private Label lbsatuan;
+    @FXML
+    private Label lbestimasi;
+    @FXML
+    private Label lbbadge;
+    @FXML
+    private Circle ring1;
+    @FXML
+    private Circle ring2;
 
     /**
      * Initializes the controller class.
@@ -68,53 +80,64 @@ public class FXMLLayananController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
         showdata();
         tbvlayanan.getSelectionModel().selectFirst();
-        // gambar ikut berganti saat baris dipilih lewat mouse, tombol, maupun keyboard
+        // detail dan gambar ikut berganti saat baris dipilih lewat mouse, tombol, maupun keyboard
         tbvlayanan.getSelectionModel().selectedItemProperty().addListener((obs, lama, baru) -> showgambar());
         showgambar();
-    }    
-    
-    public void showdata(){
-        ObservableList<LayananModel> data=FXMLDocumentController.dtlayanan.Load();
+    }
+
+    public void showdata() {
+        ObservableList<LayananModel> data = FXMLDocumentController.dtlayanan.Load();
         tampilkanData(data);
     }
 
-    // dipakai bareng oleh showdata() dan cariData() supaya kolom tabel tidak ditulis dua kali
-    private void tampilkanData(ObservableList<LayananModel> data){
-        if(data!=null){            
-            tbvlayanan.getColumns().clear();            
+    // kolom dibuat satu kali di sini, dipakai bareng oleh showdata() dan cari()
+    private void tampilkanData(ObservableList<LayananModel> data) {
+        if (data != null) {
+            tbvlayanan.getColumns().clear();
             tbvlayanan.getItems().clear();
-            
-            TableColumn col=new TableColumn("kode");
-            col.setPrefWidth(55);
+
+            TableColumn<LayananModel, String> col = new TableColumn<LayananModel, String>("KODE");
+            col.setPrefWidth(90);
+            col.getStyleClass().add("kolom-kode");
             col.setCellValueFactory(new PropertyValueFactory<LayananModel, String>("kodelayanan"));
-            tbvlayanan.getColumns().addAll(col);
-            col=new TableColumn("layanan");
-            col.setPrefWidth(150);
+            tbvlayanan.getColumns().add(col);
+
+            col = new TableColumn<LayananModel, String>("NAMA LAYANAN");
+            col.setPrefWidth(260);
+            col.getStyleClass().add("kolom-tebal");
             col.setCellValueFactory(new PropertyValueFactory<LayananModel, String>("namalayanan"));
-            tbvlayanan.getColumns().addAll(col);
-            col=new TableColumn("satuan");
-            col.setPrefWidth(60);
+            tbvlayanan.getColumns().add(col);
+
+            col = new TableColumn<LayananModel, String>("SATUAN");
+            col.setPrefWidth(100);
             col.setCellValueFactory(new PropertyValueFactory<LayananModel, String>("satuan"));
-            tbvlayanan.getColumns().addAll(col);
-            col=new TableColumn("tarif");
-            col.setPrefWidth(75);
-            col.setCellValueFactory(new PropertyValueFactory<LayananModel, String>("tarif"));
-            tbvlayanan.getColumns().addAll(col);
-            col=new TableColumn("estimasi (jam)");
-            col.setPrefWidth(125);
-            col.setCellValueFactory(new PropertyValueFactory<LayananModel, String>("estimasi"));
-            tbvlayanan.getColumns().addAll(col);
+            tbvlayanan.getColumns().add(col);
+
+            col = new TableColumn<LayananModel, String>("TARIF");
+            col.setPrefWidth(130);
+            col.getStyleClass().add("kolom-kanan");
+            col.setStyle("-fx-alignment: CENTER-RIGHT;");
+            col.setCellValueFactory(c -> new SimpleStringProperty(Tema.rp(c.getValue().getTarif())));
+            tbvlayanan.getColumns().add(col);
+
+            col = new TableColumn<LayananModel, String>("ESTIMASI");
+            col.setPrefWidth(114);
+            col.getStyleClass().add("kolom-kanan");
+            col.setStyle("-fx-alignment: CENTER-RIGHT;");
+            col.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEstimasi() + " jam"));
+            tbvlayanan.getColumns().add(col);
+
             tbvlayanan.setItems(data);
-    }else {  Alert a=new Alert(Alert.AlertType.ERROR,"Data kosong",ButtonType.OK);
-            a.showAndWait();
-            tbvlayanan.getScene().getWindow().hide();
-        }                
+        } else {
+            // halaman ini tertanam di jendela utama, jadi jangan menyembunyikan jendelanya
+            Tema.alert(Alert.AlertType.ERROR, "Data kosong / database tidak bisa dibuka", ButtonType.OK).showAndWait();
+        }
     }
 
     // Search Data: cari berdasarkan kodelayanan atau namalayanan
-    private void cari(){
+    private void cari() {
         String key = txtsearch.getText();
-        if(!key.isEmpty()){
+        if (!key.isEmpty()) {
             ObservableList<LayananModel> data = FXMLDocumentController.dtlayanan.CariLayanan(key, key);
             tampilkanData(data);
         } else {
@@ -133,85 +156,103 @@ public class FXMLLayananController implements Initializable {
     private void btnsearchclick(ActionEvent event) {
         cari();
     }
-     
+
+    // mengisi kartu detail dan gambar sesuai baris yang dipilih
     @FXML
-    public void showgambar(){
-        Image gambar = null;
+    public void showgambar() {
         LayananModel s = tbvlayanan.getSelectionModel().getSelectedItem();
-        if(s!=null && s.getGambar()!=null && !s.getGambar().isEmpty()){
-            try {
-                gambar = new Image(new FileInputStream(s.getGambar()));
-            } catch (FileNotFoundException ex) {
-                Logger.getLogger(FXMLLayananController.class.getName()).log(Level.SEVERE, null, ex);
+        if (s == null) {
+            lbnama.setText("-");
+            lbkode.setText("Kode -");
+            lbharga.setText("Rp 0");
+            lbunit.setText("/ -");
+            lbsatuan.setText("-");
+            lbestimasi.setText("-");
+            lbbadge.setVisible(false);
+            imglayanan.setImage(null);
+            ring1.setVisible(true);
+            ring2.setVisible(true);
+            return;
+        }
+        lbnama.setText(s.getNamalayanan());
+        lbkode.setText("Kode " + s.getKodelayanan());
+        lbharga.setText(Tema.rp(s.getTarif()));
+        lbunit.setText("/ " + s.getSatuan());
+        lbsatuan.setText(s.getSatuan());
+        lbestimasi.setText(s.getEstimasi() + " jam");
+        lbbadge.setVisible(s.getEstimasi() <= 12);   // layanan <= 12 jam dianggap Express
+
+        Image gambar = null;
+        if (s.getGambar() != null && !s.getGambar().isEmpty()) {
+            File f = new File(s.getGambar());
+            if (f.exists()) {
+                gambar = new Image(f.toURI().toString());
             }
         }
         imglayanan.setImage(gambar);
-    } 
+        // lingkaran hiasan hanya tampil kalau layanan belum punya gambar
+        ring1.setVisible(gambar == null);
+        ring2.setVisible(gambar == null);
+    }
 
     @FXML
     private void btndeleteclick(ActionEvent event) {
-        LayananModel s= new LayananModel();       
-        s=tbvlayanan.getSelectionModel().getSelectedItem();
-        if(s==null){
-            new Alert(Alert.AlertType.WARNING,"Pilih dulu data yang ingin dihapus",ButtonType.OK).showAndWait();
+        LayananModel s = tbvlayanan.getSelectionModel().getSelectedItem();
+        if (s == null) {
+            Tema.alert(Alert.AlertType.WARNING, "Pilih dulu data yang ingin dihapus", ButtonType.OK).showAndWait();
             return;
         }
-        Alert a=new Alert(Alert.AlertType.CONFIRMATION,"Mau dihapus?",ButtonType.YES,ButtonType.NO);
+        Alert a = Tema.alert(Alert.AlertType.CONFIRMATION, "Mau dihapus?", ButtonType.YES, ButtonType.NO);
         a.showAndWait();
-        if(a.getResult()==ButtonType.YES){
-           if(FXMLDocumentController.dtlayanan.delete(s.getKodelayanan())){
-               Alert b=new Alert(Alert.AlertType.INFORMATION,"Data berhasil dihapus", ButtonType.OK);
-               b.showAndWait();
-           } else {
-               Alert b=new Alert(Alert.AlertType.ERROR,"Data gagal dihapus", ButtonType.OK);
-               b.showAndWait();               
-           }    
-           showdata();           
-           btnfirstclick(event);       
+        if (a.getResult() == ButtonType.YES) {
+            if (FXMLDocumentController.dtlayanan.delete(s.getKodelayanan())) {
+                Alert b = Tema.alert(Alert.AlertType.INFORMATION, "Data berhasil dihapus", ButtonType.OK);
+                b.showAndWait();
+            } else {
+                Alert b = Tema.alert(Alert.AlertType.ERROR, "Data gagal dihapus", ButtonType.OK);
+                b.showAndWait();
+            }
+            showdata();
+            btnfirstclick(event);
         }
     }
 
     @FXML
     private void btnupdateclick(ActionEvent event) {
-        LayananModel s= new LayananModel();
-        s=tbvlayanan.getSelectionModel().getSelectedItem();
-        if(s==null){
-            new Alert(Alert.AlertType.WARNING,"Pilih dulu data yang ingin diubah",ButtonType.OK).showAndWait();
+        LayananModel s = tbvlayanan.getSelectionModel().getSelectedItem();
+        if (s == null) {
+            Tema.alert(Alert.AlertType.WARNING, "Pilih dulu data yang ingin diubah", ButtonType.OK).showAndWait();
             return;
         }
-        try{
-        FXMLLoader loader=new FXMLLoader(getClass().getResource("FXMLInputLayanan.fxml"));
-        Parent root = (Parent)loader.load();
-        FXMLInputLayananController isidt=(FXMLInputLayananController)loader.getController();
-        isidt.execute(s);
-        Scene scene = new Scene(root);
-        Stage stg=new Stage();
-        stg.initModality(Modality.APPLICATION_MODAL);
-        stg.setResizable(false);
-        stg.setIconified(false);
-        stg.setScene(scene);
-        stg.showAndWait();
-        } catch (IOException e){   e.printStackTrace();   }
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("FXMLInputLayanan.fxml"));
+            Parent root = (Parent) loader.load();
+            FXMLInputLayananController isidt = (FXMLInputLayananController) loader.getController();
+            isidt.execute(s);
+            Tema.dialog(root, tbvlayanan);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
         showdata();
         btnfirstclick(event);
     }
 
     @FXML
     private void btninsertclick(ActionEvent event) {
-        try{
-        FXMLLoader loader=new FXMLLoader(getClass().getResource("FXMLInputLayanan.fxml"));
-        Parent root = (Parent)loader.load();
-        Scene scene = new Scene(root);
-        Stage stg=new Stage();
-        stg.initModality(Modality.APPLICATION_MODAL);
-        stg.setResizable(false);
-        stg.setIconified(false);
-        stg.setScene(scene);
-        stg.showAndWait();
-        } catch (IOException e){
-            e.printStackTrace();   }
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("FXMLInputLayanan.fxml"));
+            Parent root = (Parent) loader.load();
+            Tema.dialog(root, tbvlayanan);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
         showdata();
         btnfirstclick(event);
+    }
+
+    // dipanggil dari menu utama (tab "Input Layanan")
+    public void tambahBaru() {
+        btninsertclick(null);
     }
 
     @FXML
@@ -241,5 +282,5 @@ public class FXMLLayananController implements Initializable {
         showgambar();
         tbvlayanan.requestFocus();
     }
-    
+
 }

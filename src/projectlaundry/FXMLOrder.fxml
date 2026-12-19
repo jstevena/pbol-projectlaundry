@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.text.*?>
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane id="AnchorPane" prefHeight="545.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="projectlaundry.FXMLOrderController">
+   <children>
+      <Label layoutX="20.0" layoutY="16.0" styleClass="judul-kecil" text="Data Order Laundry">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Label>
+      <TextField fx:id="txtsearch" layoutX="470.0" layoutY="16.0" onKeyReleased="#cariData" prefHeight="32.0" prefWidth="220.0" promptText="search by no order/pelanggan" />
+      <Button fx:id="btnsearch" styleClass="btn-primary" layoutX="698.0" layoutY="16.0" mnemonicParsing="false" onAction="#btnsearchclick" prefHeight="32.0" prefWidth="82.0" text="Cari" />
+      <TableView fx:id="tbvorder" layoutX="20.0" layoutY="58.0" prefHeight="195.0" prefWidth="760.0">
+         <columns>
+            <TableColumn prefWidth="75.0" text="C1" />
+            <TableColumn prefWidth="75.0" text="C2" />
+         </columns>
+      </TableView>
+      <Label layoutX="20.0" layoutY="266.0" text="Rincian Layanan" />
+      <TableView fx:id="tbvdetil" layoutX="20.0" layoutY="288.0" prefHeight="150.0" prefWidth="760.0">
+         <columns>
+            <TableColumn prefWidth="75.0" text="C1" />
+            <TableColumn prefWidth="75.0" text="C2" />
+         </columns>
+      </TableView>
+      <Label layoutX="560.0" layoutY="456.0" text="Total Bayar" />
+      <TextField fx:id="txttotal" editable="false" layoutX="640.0" layoutY="450.0" prefHeight="32.0" prefWidth="140.0" />
+      <Button fx:id="btnselesai" styleClass="btn-primary" layoutX="20.0" layoutY="496.0" mnemonicParsing="false" onAction="#btnselesaiclick" prefHeight="36.0" prefWidth="160.0" text="Tandai Selesai" />
+      <Button fx:id="btnambil" styleClass="btn-outline" layoutX="190.0" layoutY="496.0" mnemonicParsing="false" onAction="#btnambilclick" prefHeight="36.0" prefWidth="160.0" text="Tandai Diambil" />
+      <Button fx:id="btndelete" styleClass="btn-danger" layoutX="620.0" layoutY="496.0" mnemonicParsing="false" onAction="#btndeleteclick" prefHeight="36.0" prefWidth="160.0" text="Hapus Order" />
+   </children>
+</AnchorPane>

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="reportOrder" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+	<style name="Title" fontName="Arial" fontSize="22" isBold="true" pdfFontName="Helvetica-Bold"/>
+	<style name="SubTitle" forecolor="#666666" fontName="Arial" fontSize="14"/>
+	<style name="Column header" forecolor="#666666" fontName="Arial" fontSize="11" isBold="true"/>
+	<style name="Detail" fontName="Arial" fontSize="11"/>
+	<queryString>
+		<![CDATA[select o.noorder, o.waktu, p.nama, o.status, sum(d.jumlah*d.tarif) as total
+from orderlaundry o
+join pelanggan p on p.idpelanggan = o.idpelanggan
+left join orderdetil d on d.noorder = o.noorder
+group by o.noorder, o.waktu, p.nama, o.status
+order by o.noorder]]>
+	</queryString>
+	<field name="noorder" class="java.lang.String"/>
+	<field name="waktu" class="java.sql.Timestamp"/>
+	<field name="nama" class="java.lang.String"/>
+	<field name="status" class="java.lang.String"/>
+	<field name="total" class="java.lang.Double"/>
+	<variable name="grandtotal" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[$F{total}]]></variableExpression>
+	</variable>
+	<title>
+		<band height="60">
+			<staticText>
+				<reportElement style="Title" x="0" y="5" width="555" height="30"/>
+				<text><![CDATA[Laporan Order Laundry]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="SubTitle" x="0" y="35" width="555" height="20"/>
+				<text><![CDATA[Daftar seluruh order beserta total bayar]]></text>
+			</staticText>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="25">
+			<line>
+				<reportElement x="0" y="24" width="555" height="1"/>
+			</line>
+			<staticText>
+				<reportElement style="Column header" x="0" y="5" width="80" height="18"/>
+				<text><![CDATA[No Order]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="80" y="5" width="110" height="18"/>
+				<text><![CDATA[Waktu Masuk]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="190" y="5" width="150" height="18"/>
+				<text><![CDATA[Pelanggan]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="340" y="5" width="70" height="18"/>
+				<text><![CDATA[Status]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="410" y="5" width="145" height="18"/>
+				<textElement textAlignment="Right"/>
+				<text><![CDATA[Total (Rp)]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20">
+			<textField>
+				<reportElement style="Detail" x="0" y="2" width="80" height="16"/>
+				<textFieldExpression><![CDATA[$F{noorder}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd-MM-yyyy HH:mm">
+				<reportElement style="Detail" x="80" y="2" width="110" height="16"/>
+				<textFieldExpression><![CDATA[$F{waktu}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="Detail" x="190" y="2" width="150" height="16"/>
+				<textFieldExpression><![CDATA[$F{nama}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="Detail" x="340" y="2" width="70" height="16"/>
+				<textFieldExpression><![CDATA[$F{status}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0" isBlankWhenNull="true">
+				<reportElement style="Detail" x="410" y="2" width="145" height="16"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$F{total}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<summary>
+		<band height="35">
+			<line>
+				<reportElement x="0" y="3" width="555" height="1"/>
+			</line>
+			<staticText>
+				<reportElement style="Column header" x="260" y="10" width="150" height="18"/>
+				<text><![CDATA[Total Seluruh Order]]></text>
+			</staticText>
+			<textField pattern="#,##0" isBlankWhenNull="true">
+				<reportElement style="Column header" x="410" y="10" width="145" height="18"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$V{grandtotal}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

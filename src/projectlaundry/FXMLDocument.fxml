@@ -1,32 +1,110 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.text.*?>
 <?import java.lang.*?>
 <?import java.util.*?>
+<?import javafx.geometry.*?>
 <?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.paint.*?>
 
-<AnchorPane id="AnchorPane" prefHeight="321.0" prefWidth="499.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="projectlaundry.FXMLDocumentController">
+<AnchorPane fx:id="pnlutama" prefHeight="730.0" prefWidth="1180.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="projectlaundry.FXMLDocumentController">
    <children>
-      <MenuBar prefHeight="25.0" prefWidth="499.0">
-        <menus>
-          <Menu mnemonicParsing="false" text="Display Data">
-            <items>
-              <MenuItem fx:id="menuDataLayanan" mnemonicParsing="false" onAction="#menuDataLayananClick" text="Katalog Layanan" />
-            </items>
-          </Menu>
-          <Menu mnemonicParsing="false" text="Input Data">
-            <items>
-              <MenuItem fx:id="menuInputLayanan" mnemonicParsing="false" onAction="#InputLayananClick" text="Input Layanan" />
-            </items>
-          </Menu>
-        </menus>
-      </MenuBar>
-      <Label layoutX="104.0" layoutY="126.0" text="Katalog Layanan Laundry">
-         <font>
-            <Font size="26.0" />
-         </font>
-      </Label>
+      <!-- ===== navbar ===== -->
+      <AnchorPane layoutX="20.0" layoutY="14.0" prefHeight="58.0" prefWidth="1140.0" styleClass="glass">
+         <children>
+            <HBox alignment="CENTER" fillHeight="false" layoutX="0.0" layoutY="0.0" pickOnBounds="false" prefHeight="58.0" prefWidth="1140.0">
+               <padding>
+                  <Insets left="16.0" />
+               </padding>
+               <children>
+                  <HBox alignment="CENTER" spacing="2.0" styleClass="nav-group">
+                     <children>
+                        <Button fx:id="tabberanda" mnemonicParsing="false" onAction="#tabberandaKlik" styleClass="nav-tab" text="Beranda" />
+                        <Button fx:id="tabkatalog" mnemonicParsing="false" onAction="#tabkatalogKlik" styleClass="nav-tab" text="Katalog Layanan" />
+                        <Button fx:id="tabinputlayanan" mnemonicParsing="false" onAction="#tabinputlayananKlik" styleClass="nav-tab" text="Input Layanan" />
+                        <Button fx:id="tabpelanggan" mnemonicParsing="false" onAction="#tabpelangganKlik" styleClass="nav-tab" text="Pelanggan" />
+                        <Button fx:id="taborder" mnemonicParsing="false" onAction="#taborderKlik" styleClass="nav-tab" text="Order" />
+                        <Button fx:id="taborderbaru" mnemonicParsing="false" onAction="#taborderbaruKlik" styleClass="nav-tab" text="Order Baru" />
+                        <Button fx:id="tablaporan" mnemonicParsing="false" onAction="#tablaporanKlik" styleClass="nav-tab" text="Laporan" />
+                     </children>
+                  </HBox>
+               </children>
+            </HBox>
+            <Label alignment="CENTER" layoutX="14.0" layoutY="14.0" prefHeight="30.0" prefWidth="30.0" styleClass="logo" text="L" />
+            <Label layoutX="54.0" layoutY="17.0" styleClass="brand" text="Katalog Laundry" />
+            <Button fx:id="btntema" layoutX="944.0" layoutY="10.0" mnemonicParsing="false" onAction="#temaKlik" styleClass="btn-tema" text="☾" />
+            <MenuButton fx:id="mnuuser" layoutX="992.0" layoutY="10.0" mnemonicParsing="false" prefHeight="38.0" prefWidth="140.0" styleClass="user-chip" text="User">
+              <items>
+                <MenuItem mnemonicParsing="false" onAction="#Logoutklik" text="Logout" />
+              </items>
+            </MenuButton>
+         </children>
+      </AnchorPane>
+
+      <!-- ===== area konten: Beranda atau halaman yang dimuat ===== -->
+      <StackPane fx:id="pnlkonten" layoutX="0.0" layoutY="86.0" prefHeight="644.0" prefWidth="1180.0">
+         <children>
+            <AnchorPane fx:id="pnlberanda" prefHeight="620.0" prefWidth="1180.0">
+               <children>
+                  <Label layoutX="56.0" layoutY="40.0" styleClass="badge, badge-biru" text="Sistem Manajemen Laundry" />
+                  <Label layoutX="56.0" layoutY="78.0" styleClass="hero-judul" text="Katalog Layanan&#10;Laundry" />
+                  <Label layoutX="56.0" layoutY="238.0" prefWidth="500.0" styleClass="hero-teks" text="Kelola semua layanan cuci, setrika, dan dry cleaning dalam satu tempat. Cepat, rapi, dan mudah dicari." wrapText="true" />
+                  <Button fx:id="btnbukakatalog" layoutX="56.0" layoutY="312.0" mnemonicParsing="false" onAction="#tabkatalogKlik" prefHeight="42.0" prefWidth="160.0" styleClass="btn-primary" text="Buka Katalog" />
+                  <Button fx:id="btnberandainput" layoutX="228.0" layoutY="312.0" mnemonicParsing="false" onAction="#tabinputlayananKlik" prefHeight="42.0" prefWidth="180.0" styleClass="btn-outline" text="+ Input Layanan" />
+
+                  <AnchorPane fx:id="kartukatalog" layoutX="740.0" layoutY="40.0" onMouseClicked="#kartukatalogKlik" prefHeight="92.0" prefWidth="390.0" styleClass="glass, kartu-menu">
+                     <children>
+                        <Label alignment="CENTER" layoutX="22.0" layoutY="20.0" prefHeight="52.0" prefWidth="52.0" styleClass="ikon-kotak" text="☰" />
+                        <Label layoutX="92.0" layoutY="22.0" styleClass="kartu-judul" text="Display Data" />
+                        <Label layoutX="92.0" layoutY="46.0" styleClass="muted" text="Lihat Katalog Layanan" />
+                        <Label layoutX="354.0" layoutY="24.0" styleClass="chevron" text="›" />
+                     </children>
+                  </AnchorPane>
+                  <AnchorPane fx:id="kartuinput" layoutX="740.0" layoutY="150.0" onMouseClicked="#kartuinputKlik" prefHeight="92.0" prefWidth="390.0" styleClass="glass, kartu-menu">
+                     <children>
+                        <Label alignment="CENTER" layoutX="22.0" layoutY="20.0" prefHeight="52.0" prefWidth="52.0" styleClass="ikon-kotak" text="+" />
+                        <Label layoutX="92.0" layoutY="22.0" styleClass="kartu-judul" text="Input Data" />
+                        <Label layoutX="92.0" layoutY="46.0" styleClass="muted" text="Tambah / ubah layanan" />
+                        <Label layoutX="354.0" layoutY="24.0" styleClass="chevron" text="›" />
+                     </children>
+                  </AnchorPane>
+
+                  <AnchorPane layoutX="56.0" layoutY="468.0" prefHeight="88.0" prefWidth="180.0" styleClass="glass">
+                     <children>
+                        <Label fx:id="lbtotal" layoutX="20.0" layoutY="12.0" styleClass="stat-angka" text="0" />
+                        <Label layoutX="20.0" layoutY="52.0" styleClass="muted" text="Total layanan" />
+                     </children>
+                  </AnchorPane>
+                  <AnchorPane layoutX="252.0" layoutY="468.0" prefHeight="88.0" prefWidth="190.0" styleClass="glass">
+                     <children>
+                        <Label fx:id="lbtarif" layoutX="20.0" layoutY="12.0" styleClass="stat-aksen" text="-" />
+                        <Label layoutX="20.0" layoutY="52.0" styleClass="muted" text="Tarif terendah" />
+                     </children>
+                  </AnchorPane>
+                  <AnchorPane layoutX="458.0" layoutY="468.0" prefHeight="88.0" prefWidth="190.0" styleClass="glass">
+                     <children>
+                        <Label fx:id="lbestimasi" layoutX="20.0" layoutY="12.0" styleClass="stat-angka" text="-" />
+                        <Label layoutX="20.0" layoutY="52.0" styleClass="muted" text="Estimasi tercepat" />
+                     </children>
+                  </AnchorPane>
+
+                  <AnchorPane layoutX="740.0" layoutY="400.0" prefHeight="156.0" prefWidth="390.0" styleClass="kartu-gradien">
+                     <clip>
+                        <Rectangle arcHeight="52.0" arcWidth="52.0" height="156.0" width="390.0" />
+                     </clip>
+                     <children>
+                        <Label layoutX="26.0" layoutY="26.0" styleClass="putih-judul" text="Bersih, cepat, terukur" />
+                        <Label layoutX="26.0" layoutY="62.0" styleClass="putih" text="Pantau tarif dan estimasi tiap layanan." />
+                        <Circle centerX="335.0" centerY="150.0" fill="TRANSPARENT" radius="62.0" stroke="#ffffff59" strokeWidth="24.0" />
+                        <Circle centerX="335.0" centerY="150.0" fill="#ffffff4d" radius="32.0" />
+                     </children>
+                  </AnchorPane>
+                  <Label fx:id="lbwaktu" layoutX="56.0" layoutY="582.0" styleClass="muted" text="Label" />
+               </children>
+            </AnchorPane>
+         </children>
+      </StackPane>
    </children>
 </AnchorPane>

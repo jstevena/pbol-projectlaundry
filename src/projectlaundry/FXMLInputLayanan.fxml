@@ -1,34 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.text.*?>
 <?import java.lang.*?>
 <?import java.util.*?>
 <?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
 
-
-<AnchorPane id="AnchorPane" prefHeight="370.0" prefWidth="340.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/8" fx:controller="projectlaundry.FXMLInputLayananController">
+<AnchorPane id="AnchorPane" prefHeight="500.0" prefWidth="440.0" styleClass="dialog" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="projectlaundry.FXMLInputLayananController">
    <children>
-      <Label layoutX="20.0" layoutY="20.0" text="Form Input / Update Layanan">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Label>
-      <Label layoutX="20.0" layoutY="64.0" text="Kode Layanan" />
-      <Label layoutX="20.0" layoutY="100.0" text="Nama Layanan" />
-      <Label layoutX="20.0" layoutY="136.0" text="Satuan" />
-      <Label layoutX="20.0" layoutY="172.0" text="Tarif (Rp)" />
-      <Label layoutX="20.0" layoutY="208.0" text="Estimasi (jam)" />
-      <Label layoutX="20.0" layoutY="244.0" text="Gambar" />
-      <TextField fx:id="txtkodelayanan" layoutX="125.0" layoutY="60.0" prefHeight="25.0" prefWidth="134.0" />
-      <TextField fx:id="txtnamalayanan" layoutX="125.0" layoutY="96.0" prefHeight="25.0" prefWidth="190.0" />
-      <TextField fx:id="txtsatuan" layoutX="125.0" layoutY="132.0" prefHeight="25.0" prefWidth="134.0" promptText="kg / pcs / pasang" />
-      <TextField fx:id="txttarif" layoutX="125.0" layoutY="168.0" prefHeight="25.0" prefWidth="134.0" />
-      <TextField fx:id="txtestimasi" layoutX="125.0" layoutY="204.0" prefHeight="25.0" prefWidth="134.0" />
-      <TextField fx:id="txtgambar" layoutX="125.0" layoutY="240.0" prefHeight="25.0" prefWidth="134.0" />
-      <Button fx:id="btnpilih" layoutX="267.0" layoutY="239.0" mnemonicParsing="false" onAction="#btnpilihclick" prefHeight="27.0" prefWidth="48.0" text="..." />
-      <Button fx:id="btnsave" layoutX="115.0" layoutY="296.0" mnemonicParsing="false" onAction="#btnsaveclick" prefHeight="44.0" prefWidth="75.0" text="Save" />
-      <Button fx:id="btncancel" layoutX="200.0" layoutY="296.0" mnemonicParsing="false" onAction="#btncancelclick" prefHeight="44.0" prefWidth="75.0" text="Cancel" />
+      <Label layoutX="30.0" layoutY="26.0" styleClass="judul-dialog" text="Form Input / Update Layanan" />
+      <Label layoutX="30.0" layoutY="54.0" styleClass="muted" text="Isi data layanan laundry" />
+
+      <Label layoutX="30.0" layoutY="92.0" styleClass="field-label" text="Kode Layanan" />
+      <TextField fx:id="txtkodelayanan" layoutX="30.0" layoutY="112.0" prefHeight="40.0" prefWidth="185.0" />
+      <Label layoutX="235.0" layoutY="92.0" styleClass="field-label" text="Satuan" />
+      <TextField fx:id="txtsatuan" layoutX="235.0" layoutY="112.0" prefHeight="40.0" prefWidth="175.0" />
+      <HBox layoutX="30.0" layoutY="158.0" spacing="8.0">
+         <children>
+            <Button fx:id="chipkg" mnemonicParsing="false" onAction="#pilihsatuanklik" styleClass="chip" text="kg" />
+            <Button fx:id="chippcs" mnemonicParsing="false" onAction="#pilihsatuanklik" styleClass="chip" text="pcs" />
+            <Button fx:id="chippasang" mnemonicParsing="false" onAction="#pilihsatuanklik" styleClass="chip" text="pasang" />
+         </children>
+      </HBox>
+
+      <Label layoutX="30.0" layoutY="198.0" styleClass="field-label" text="Nama Layanan" />
+      <TextField fx:id="txtnamalayanan" layoutX="30.0" layoutY="218.0" prefHeight="40.0" prefWidth="380.0" />
+
+      <Label layoutX="30.0" layoutY="268.0" styleClass="field-label" text="Tarif (Rp)" />
+      <TextField fx:id="txttarif" layoutX="30.0" layoutY="288.0" prefHeight="40.0" prefWidth="185.0" />
+      <Label layoutX="235.0" layoutY="268.0" styleClass="field-label" text="Estimasi (jam)" />
+      <TextField fx:id="txtestimasi" layoutX="235.0" layoutY="288.0" prefHeight="40.0" prefWidth="175.0" />
+
+      <Label layoutX="30.0" layoutY="338.0" styleClass="field-label" text="Gambar" />
+      <StackPane layoutX="30.0" layoutY="359.0" prefHeight="42.0" prefWidth="42.0" styleClass="gambar-mini">
+         <clip>
+            <Rectangle arcHeight="24.0" arcWidth="24.0" height="42.0" width="42.0" />
+         </clip>
+         <children>
+            <ImageView fx:id="imgthumb" fitHeight="42.0" fitWidth="42.0" pickOnBounds="true" preserveRatio="false" />
+         </children>
+      </StackPane>
+      <TextField fx:id="txtgambar" layoutX="82.0" layoutY="358.0" prefHeight="40.0" prefWidth="262.0" />
+      <Button fx:id="btnpilih" layoutX="352.0" layoutY="358.0" mnemonicParsing="false" onAction="#btnpilihclick" prefHeight="40.0" prefWidth="58.0" text="..." />
+
+      <Button fx:id="btncancel" layoutX="206.0" layoutY="436.0" mnemonicParsing="false" onAction="#btntutupclick" prefHeight="42.0" prefWidth="96.0" text="Cancel" />
+      <Button fx:id="btnsave" layoutX="314.0" layoutY="436.0" mnemonicParsing="false" onAction="#btnsaveclick" prefHeight="42.0" prefWidth="96.0" styleClass="btn-primary" text="Save" />
    </children>
 </AnchorPane>
